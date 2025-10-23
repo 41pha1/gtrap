@@ -1,6 +1,6 @@
 # Gtrap – Gprof Treemap Viewer
 
-Gtrap is a lightweight, client‑side treemap viewer for GNU gprof. Drop your `profile.txt` into the browser to explore runtime hotspots, call hierarchies, and the split between self and children time. No installs needed.
+Gtrap is a lightweight, client‑side treemap viewer for GNU gprof. Drop your `profile.txt` into the browser to explore runtime hotspots, and call hierarchies. No installs needed.
 
 - Project: https://github.com/41pha1/gtrap
 - Issues: https://github.com/41pha1/gtrap/issues
