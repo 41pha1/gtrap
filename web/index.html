@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gtrap - an interactive gprof treemap viewer. Profile C++ performance online by dragging & dropping your gprof profile.txt. Explore runtime hotspots, call hierarchies, and self vs. children time with a smooth, zoomable treemap." />
+   <meta name="keywords" content="C++, Cpp, gprof, treemap, profiler, profiling, call graph, performance, hotspots, visualization, D3, client-side, flamegraph alternative, runtime analysis" />
+  <title>Gtrap - Gprof Treemap Viewer</title>
+  <link rel="icon" href="logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.svg" alt="Gtrap" class="logo" />
+      <div class="brand-text">
+        <div class="brand-title">Gtrap</div>
+        <div class="brand-sub">Gprof Treemap Viewer</div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="control clickable" id="controlFile">
+        <input type="file" id="jsonFile" accept=".txt,text/plain" />
+        <span class="muted" id="status">Select a gprof profile.txt</span>
+      </div>
+      <div class="control">
+        <label for="viewMode">View</label>
+        <select id="viewMode">
+          <option value="treemap" selected>Treemap</option>
+          <option value="flame">Flame graph</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="maxDepth">Max depth</label>
+        <input type="number" id="maxDepth" min="0" max="32" step="1" value="6" />
+      </div>
+      <div class="control">
+        <label for="minPercent">Min %</label>
+        <input type="range" id="minPercent" min="0" max="10" step="0.1" value="0.2" />
+        <span id="minPercentLabel">0.2%</span>
+      </div>
+      <div class="control">
+        <label for="colorBy">Color by</label>
+        <select id="colorBy">
+          <option value="percent">Percent</option>
+          <option value="depth">Depth</option>
+          <option value="hierarchy" selected>Hierarchy</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="palette">Palette</label>
+        <select id="palette">
+          <option value="interpolateTurbo">Turbo</option>
+          <option value="interpolateViridis">Viridis</option>
+          <option value="interpolateMagma">Magma</option>
+          <option value="interpolatePlasma">Plasma</option>
+          <option value="interpolateSpectral" selected>Magma</option>
+        </select>
+      </div>
+      
+    </div>
+     <div class="header-actions">
+       <a class="gh-btn" href="https://github.com/41pha1/gtrap" target="_blank" rel="noopener noreferrer">⭐ Star</a>
+       <a class="gh-btn" href="https://github.com/41pha1/gtrap/issues" target="_blank" rel="noopener noreferrer">🐞 Issues</a>
+    </div>
+  </header>
+  <main>
+    <div id="chart" class="card">
+      <div id="emptyHint"><span class="hint-text">Drag and drop Gprof profile.txt to get started</span> <a class="hint-help" href="https://ftp.gnu.org/old-gnu/Manuals/gprof-2.9.1/html_mono/gprof.html" target="_blank" rel="noopener noreferrer" title="What is gprof?">?</a></div>
+      <button id="btnOverlayUp" class="overlay-up" title="Up one level (Esc)">▲</button>
+      <div class="breadcrumb" id="breadcrumb">root</div>
+      <div id="tooltip"></div>
+      <svg id="svg"></svg>
+    </div>
+    <div id="toast" aria-live="polite" aria-atomic="true"></div>
+  </main>
+   
+  <script src="script.js"></script>
+</body>
+</html>
